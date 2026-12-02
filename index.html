@@ -1,6 +1,6 @@
 <!DOCTYPE html><html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US"><head>
 <meta content="text/html; charset=utf-8" http-equiv="Content-Type">
-<meta name="generator" content="ReSpec 37.6.1">
+<meta name="generator" content="ReSpec 37.7.3">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <style>
 span.example-title{text-transform:none}
@@ -40,15 +40,32 @@ a.idlEnumItem{color:#000;border-bottom:1px dotted #ccc;text-decoration:none}
 .extAttr{color:#666}
 .idlSectionComment{color:gray}
 .idlIncludes a{font-weight:700}
+</style>
+<style>
+.respec-button-copy-paste{position:absolute;height:28px;width:40px;cursor:pointer;background-image:linear-gradient(#fcfcfc,#eee);border:1px solid #90b8de;border-left:0;border-radius:0 0 3px 0;-webkit-user-select:none;user-select:none;-webkit-appearance:none;top:0;left:127px;display:none;place-items:center}
+.respec-button-copy-paste>svg{grid-area:1/1}
 .respec-button-copy-paste:focus{text-decoration:none;border-color:#51a7e8;outline:0;box-shadow:0 0 5px rgba(81,167,232,.5)}
 .respec-button-copy-paste:is(:focus:hover,.selected:focus){border-color:#51a7e8}
 .respec-button-copy-paste:is(:hover,:active,.zeroclipboard-is-hover,.zeroclipboard-is-active){text-decoration:none;background-color:#ddd;background-image:linear-gradient(#eee,#ddd);border-color:#ccc}
 .respec-button-copy-paste:is(:active,.selected,.zeroclipboard-is-active){background-color:#dcdcdc;background-image:none;border-color:#b5b5b5;box-shadow:inset 0 2px 4px rgba(0,0,0,.15)}
 .respec-button-copy-paste.selected:hover{background-color:#cfcfcf}
 .respec-button-copy-paste:is(:disabled,:disabled:hover,.disabled,.disabled:hover){color:rgba(102,102,102,.5);cursor:default;background-color:rgba(229,229,229,.5);background-image:none;border-color:rgba(197,197,197,.5);box-shadow:none}
-@media print{
-.respec-button-copy-paste{visibility:hidden}
+.respec-button-copy-paste:focus-visible{outline:2px solid #51a7e8;outline-offset:2px}
+.respec-copy-check{visibility:hidden;fill:#1a7f37}
+.respec-copy-sprite{position:absolute;width:0;height:0}
+.respec-button-copy-paste::after{content:attr(data-label);content:attr(data-label)/"";position:absolute;inset-inline-start:100%;top:50%;translate:0 -50%;margin-inline-start:.5em;padding:.4em .6em;border:1px solid transparent;border-radius:6px;background:#24292f;background:light-dark(#24292f,#e6e6e6);color:#fff;color:light-dark(#fff,#1c1c1c);font:normal .75rem/1 system-ui,sans-serif;inline-size:max-content;max-inline-size:14em;unicode-bidi:plaintext;pointer-events:none;visibility:hidden;opacity:0;transition:opacity .4s,visibility .4s}
+@media (max-width:30em){
+.respec-button-copy-paste::after{inset-inline-start:0;top:100%;translate:none;margin:.4em 0 0}
 }
+@media (min-width:30em){
+@supports (position-area:inline-end) and (anchor-scope:all){
+.respec-button-copy-paste{anchor-name:--respec-copy;anchor-scope:--respec-copy}
+.respec-button-copy-paste::after{position:fixed;position-anchor:--respec-copy;position-area:inline-end;position-try-fallbacks:inline-start,block-end span-inline-end,block-end span-inline-start;align-self:anchor-center;inset:auto;translate:none;margin:0 .5em}
+}
+}
+.respec-button-copy-paste[data-copy-state=copied] .respec-copy-check{visibility:visible}
+.respec-button-copy-paste[data-copy-state]::after{visibility:visible;opacity:1;transition:none}
+.respec-button-copy-paste[data-copy-state=copied]>svg:not(.respec-copy-check){visibility:hidden}
 </style>
 <style>
 dfn{cursor:pointer}
@@ -402,8 +419,8 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
       "aliasOf": "WAI-ARIA-1.1"
     }
   },
-  "publishISODate": "2026-11-26T00:00:00.000Z",
-  "generatedSubtitle": "W3C Editor's Draft 26 November 2026"
+  "publishISODate": "2026-12-02T00:00:00.000Z",
+  "generatedSubtitle": "W3C Editor's Draft 02 December 2026"
 }</script>
 <link rel="stylesheet" href="https://www.w3.org/StyleSheets/TR/2021/W3C-ED">
 <link rel="stylesheet" href="https://www.w3.org/StyleSheets/TR/2021/dark.css" media="(prefers-color-scheme: dark)"></head>
@@ -411,7 +428,7 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
     <p class="logos"><a class="logo" href="https://www.w3.org/"><img crossorigin="" alt="W3C" height="48" src="https://www.w3.org/StyleSheets/TR/2021/logos/W3C" width="72">
   </a></p>
     <h1 id="title" class="title">Accessible Rich Internet Applications (WAI-ARIA) 1.3</h1> 
-    <p id="w3c-state"><a href="https://www.w3.org/standards/types#ED">W3C Editor's Draft</a> <time class="dt-published" datetime="2026-11-26">26 November 2026</time></p>
+    <p id="w3c-state"><a href="https://www.w3.org/standards/types#ED">W3C Editor's Draft</a> <time class="dt-published" datetime="2026-12-02">02 December 2026</time></p>
     <details open="">
       <summary>More details about this document</summary>
       <dl>
@@ -17438,7 +17455,12 @@ button.<span class="hljs-property">ariaPressed</span>; <span class="hljs-comment
       <p>Conforming user agents <em class="rfc2119">MUST</em> implement the following IDL interfaces.</p>
       <section id="ARIAMixin" class="normative" data-dfn-for="ARIAMixin" data-link-for="ARIAMixin"><div class="header-wrapper"><h3 id="x10-1-interface-mixin-ariamixin"><bdi class="secno">10.1 </bdi>Interface Mixin <dfn data-export="" data-dfn-type="interface" id="dom-ariamixin" data-idl="interface mixin" data-title="ARIAMixin" data-dfn-for="" tabindex="0" aria-haspopup="dialog"><code>ARIAMixin</code></dfn></h3><a class="self-link" href="#ARIAMixin" aria-label="Permalink for Section 10.1"></a></div>
         
-        <pre class="idl def" data-cite="webidl" id="webidl-316093145"><span class="idlHeader"><a class="self-link" href="#webidl-316093145">WebIDL</a></span><code><span data-idl="" class="idlInterface mixin" id="idl-def-ariamixin" data-title="ARIAMixin">interface mixin <a class="internalDFN idlID" data-link-type="interface" href="#dom-ariamixin" id="ref-for-dom-ariamixin-1"><code>ARIAMixin</code></a> {<span data-idl="" class="idlAttribute" id="idl-def-ariamixin-role" data-title="role" data-dfn-for="ARIAMixin">
+        <pre class="idl def" data-cite="webidl" id="webidl-316093145"><span class="idlHeader"><a class="self-link" href="#webidl-316093145">WebIDL</a><button type="button" class="respec-button-copy-paste" title="Copy IDL to clipboard" aria-label="Copy IDL to clipboard" data-copy-ignore=".idlHeader" data-copied-label="Copied!" data-failed-label="Could not copy!">
+    <svg aria-hidden="true" height="16" width="14">
+      <use href="#respec-copy-icon"></use></svg><svg class="respec-copy-check" aria-hidden="true" height="16" width="16">
+      <use href="#respec-copy-check"></use>
+    </svg>
+  </button></span><code><span data-idl="" class="idlInterface mixin" id="idl-def-ariamixin" data-title="ARIAMixin">interface mixin <a class="internalDFN idlID" data-link-type="interface" href="#dom-ariamixin" id="ref-for-dom-ariamixin-1"><code>ARIAMixin</code></a> {<span data-idl="" class="idlAttribute" id="idl-def-ariamixin-role" data-title="role" data-dfn-for="ARIAMixin">
 	[<span class="extAttr"><a data-link-type="extended-attribute" href="https://html.spec.whatwg.org/multipage/custom-elements.html#cereactions">CEReactions</a></span>, <span class="extAttr"><a data-link-type="extended-attribute" href="https://html.spec.whatwg.org/multipage/common-dom-interfaces.html#xattr-reflect">Reflect</a></span>] attribute<span class="idlType"> <a data-link-type="interface" href="https://webidl.spec.whatwg.org/#idl-DOMString">DOMString</a>?</span> <a class="internalDFN idlName" data-link-type="attribute" href="#dom-ariamixin-role" id="ref-for-dom-ariamixin-role-1"><code>role</code></a>;</span><span data-idl="" class="idlAttribute" id="idl-def-ariamixin-ariaactivedescendantelement" data-title="ariaActiveDescendantElement" data-dfn-for="ARIAMixin">
 	[<span class="extAttr"><a data-link-type="extended-attribute" href="https://html.spec.whatwg.org/multipage/custom-elements.html#cereactions">CEReactions</a></span>, <span class="extAttr"><a data-link-type="extended-attribute" href="https://html.spec.whatwg.org/multipage/common-dom-interfaces.html#xattr-reflect">Reflect</a>="aria-activedescendant"</span>] attribute<span class="idlType"> <a data-link-type="interface" href="https://dom.spec.whatwg.org/#element">Element</a>?</span> <a class="internalDFN idlName" data-link-type="attribute" href="#dom-ariamixin-ariaactivedescendantelement" id="ref-for-dom-ariamixin-ariaactivedescendantelement-1"><code>ariaActiveDescendantElement</code></a>;</span><span data-idl="" class="idlAttribute" id="idl-def-ariamixin-ariaatomic" data-title="ariaAtomic" data-dfn-for="ARIAMixin">
 	[<span class="extAttr"><a data-link-type="extended-attribute" href="https://html.spec.whatwg.org/multipage/custom-elements.html#cereactions">CEReactions</a></span>, <span class="extAttr"><a data-link-type="extended-attribute" href="https://html.spec.whatwg.org/multipage/common-dom-interfaces.html#xattr-reflect">Reflect</a>="aria-atomic"</span>] attribute<span class="idlType"> <a data-link-type="interface" href="https://webidl.spec.whatwg.org/#idl-DOMString">DOMString</a>?</span> <a class="internalDFN idlName" data-link-type="attribute" href="#dom-ariamixin-ariaatomic" id="ref-for-dom-ariamixin-ariaatomic-1"><code>ariaAtomic</code></a>;</span><span data-idl="" class="idlAttribute" id="idl-def-ariamixin-ariaautocomplete" data-title="ariaAutoComplete" data-dfn-for="ARIAMixin">
@@ -17500,7 +17522,12 @@ button.<span class="hljs-property">ariaPressed</span>; <span class="hljs-comment
           The ariaNotify <abbr title="Application Programming Interface">API</abbr> allows authors to provide notifications for accessibility. The <code>ariaNotify</code> method accepts a string as a first parameter and a configuration object as a second
           (optional) parameter.
         </p>
-        <pre class="idl def" data-cite="webidl" id="webidl-1358192187"><span class="idlHeader"><a class="self-link" href="#webidl-1358192187">WebIDL</a></span><code><span data-idl="" class="idlEnum" id="idl-def-arianotifypriority" data-title="AriaNotifyPriority">enum <dfn data-export="" data-dfn-type="enum" id="dom-arianotifypriority" data-idl="enum" data-title="AriaNotifyPriority" data-dfn-for="" class="idlID" tabindex="0" aria-haspopup="dialog"><code>AriaNotifyPriority</code></dfn> { <span class="idlEnumItem">"<dfn data-export="" data-dfn-type="enum-value" id="dom-arianotifypriority-normal" data-idl="enum-value" data-title="normal" data-dfn-for="AriaNotifyPriority" tabindex="0" aria-haspopup="dialog"><code>normal</code></dfn>"</span>, <span class="idlEnumItem">"<dfn data-export="" data-dfn-type="enum-value" id="dom-arianotifypriority-high" data-idl="enum-value" data-title="high" data-dfn-for="AriaNotifyPriority" tabindex="0" aria-haspopup="dialog"><code>high</code></dfn>"</span> };</span><span data-idl="" class="idlDictionary" id="idl-def-arianotificationoptions" data-title="AriaNotificationOptions">
+        <pre class="idl def" data-cite="webidl" id="webidl-1358192187"><span class="idlHeader"><a class="self-link" href="#webidl-1358192187">WebIDL</a><button type="button" class="respec-button-copy-paste" title="Copy IDL to clipboard" aria-label="Copy IDL to clipboard" data-copy-ignore=".idlHeader" data-copied-label="Copied!" data-failed-label="Could not copy!">
+    <svg aria-hidden="true" height="16" width="14">
+      <use href="#respec-copy-icon"></use></svg><svg class="respec-copy-check" aria-hidden="true" height="16" width="16">
+      <use href="#respec-copy-check"></use>
+    </svg>
+  </button></span><code><span data-idl="" class="idlEnum" id="idl-def-arianotifypriority" data-title="AriaNotifyPriority">enum <dfn data-export="" data-dfn-type="enum" id="dom-arianotifypriority" data-idl="enum" data-title="AriaNotifyPriority" data-dfn-for="" class="idlID" tabindex="0" aria-haspopup="dialog"><code>AriaNotifyPriority</code></dfn> { <span class="idlEnumItem">"<dfn data-export="" data-dfn-type="enum-value" id="dom-arianotifypriority-normal" data-idl="enum-value" data-title="normal" data-dfn-for="AriaNotifyPriority" tabindex="0" aria-haspopup="dialog"><code>normal</code></dfn>"</span>, <span class="idlEnumItem">"<dfn data-export="" data-dfn-type="enum-value" id="dom-arianotifypriority-high" data-idl="enum-value" data-title="high" data-dfn-for="AriaNotifyPriority" tabindex="0" aria-haspopup="dialog"><code>high</code></dfn>"</span> };</span><span data-idl="" class="idlDictionary" id="idl-def-arianotificationoptions" data-title="AriaNotificationOptions">
 
 dictionary <dfn data-export="" data-dfn-type="dictionary" id="dom-arianotificationoptions" data-idl="dictionary" data-title="AriaNotificationOptions" data-dfn-for="" class="idlID" tabindex="0" aria-haspopup="dialog"><code>AriaNotificationOptions</code></dfn> {<span data-idl="" class="idlMember" id="idl-def-arianotificationoptions-priority" data-title="priority" data-dfn-for="AriaNotificationOptions"><span class="idlType">
   <a data-link-type="idl" href="#dom-arianotifypriority" class="internalDFN" id="ref-for-dom-arianotifypriority-1"><code>AriaNotifyPriority</code></a></span> <dfn data-export="" data-dfn-type="dict-member" id="dom-arianotificationoptions-priority" data-idl="field" data-title="priority" data-dfn-for="AriaNotificationOptions" data-type="AriaNotifyPriority" class="idlName" tabindex="0" aria-haspopup="dialog"><code>priority</code></dfn> = "normal";</span>
@@ -17918,7 +17945,16 @@ el.<span class="hljs-title function_">getAttribute</span>(<span class="hljs-stri
     </section>
     <section class="informative" id="security-considerations"><div class="header-wrapper"><h2 id="x11-security-considerations"><bdi class="secno">11. </bdi>Security Considerations</h2><a class="self-link" href="#security-considerations" aria-label="Permalink for Section 11."></a></div><p><em>This section is non-normative.</em></p>
       
-      <p>This specification introduces no new security considerations.</p>
+      <p>
+        The <a href="#dfn-aria-notify" class="internalDFN" data-link-type="dfn" id="ref-for-dfn-aria-notify-2"><code>"aria-notify"</code></a> permissions policy has a default allowlist&nbsp;of&nbsp;"*". This relaxes the Permission Policy default because requiring embedders to opt in for each frame would leave
+        announcements coming from third-party content inaccessible by default. Cross-origin embedded content can invoke this user-facing channel without explicit delegation, which can cause
+        uncontrolled disruption for users of assistive technologies. An attacker could use this channel to flood users with announcements.
+      </p>
+      <p>
+        Authors who want tighter control can restrict access explicitly, for example with
+        <code>&lt;iframe allow="aria-notify 'none'"&gt;</code> or <code>Permissions-Policy: aria-notify=(self)</code>. This would block both legitimate and malicious announcements, thus should be used with caution. User agents and assistive technologies can include user preferences that allow users to reduce or suppress announcements. These restrictions control access to <code>ariaNotify()</code>; they do not
+        prevent disruption through other announcement mechanisms, such as <abbr title="Accessible Rich Internet Applications">ARIA</abbr> <a href="#dfn-live-region" class="internalDFN" data-link-type="dfn" id="ref-for-dfn-live-region-10">live regions</a>.
+      </p>
     </section>
     <section class="informative" id="privacy-considerations"><div class="header-wrapper"><h2 id="x12-privacy-considerations"><bdi class="secno">12. </bdi>Privacy Considerations</h2><a class="self-link" href="#privacy-considerations" aria-label="Permalink for Section 12."></a></div><p><em>This section is non-normative.</em></p>
       
@@ -18158,7 +18194,75 @@ el.<span class="hljs-title function_">getAttribute</span>(<span class="hljs-stri
     </section>
   
 
-<div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-accessibility-api" aria-label="Details for definition: Accessibility API">
+<section id="references" class="appendix"><div class="header-wrapper"><h2 id="d-references"><bdi class="secno">D. </bdi>References</h2><a class="self-link" href="#references" aria-label="Permalink for Appendix D."></a></div><section id="normative-references"><div class="header-wrapper"><h3 id="d-1-normative-references"><bdi class="secno">D.1 </bdi>Normative references</h3><a class="self-link" href="#normative-references" aria-label="Permalink for Appendix D.1"></a></div>
+    
+    <dl class="bibliography"><dt id="bib-accname-1-2">[ACCNAME-1.2]</dt><dd>
+      <a href="https://www.w3.org/TR/accname-1.2/"><cite>Accessible Name and Description Computation 1.2</cite></a>. Bryan Garaventa; Melanie Sumner.  W3C. 4 November 2026. W3C Working Draft. URL: <a href="https://www.w3.org/TR/accname-1.2/">https://www.w3.org/TR/accname-1.2/</a>
+    </dd><dt id="bib-core-aam">[CORE-AAM]</dt><dd>
+      <a href="https://www.w3.org/TR/core-aam-1.1/"><cite>Core Accessibility API Mappings 1.1</cite></a>. Joanmarie Diggs; Joseph Scheuhammer; Richard Schwerdtfeger; Michael Cooper; Andi Snow-Weaver; Aaron Leventhal.  W3C. 14 December 2017. W3C Recommendation. URL: <a href="https://www.w3.org/TR/core-aam-1.1/">https://www.w3.org/TR/core-aam-1.1/</a>
+    </dd><dt id="bib-core-aam-1-2">[CORE-AAM-1.2]</dt><dd>
+      <a href="https://www.w3.org/TR/core-aam-1.2/"><cite>Core Accessibility API Mappings 1.2</cite></a>. Valerie Young; Cynthia Shelly.  W3C. 5 November 2026. CRD. URL: <a href="https://www.w3.org/TR/core-aam-1.2/">https://www.w3.org/TR/core-aam-1.2/</a>
+    </dd><dt id="bib-dom">[DOM]</dt><dd>
+      <a href="https://dom.spec.whatwg.org/"><cite>DOM Standard</cite></a>. Anne van Kesteren.  WHATWG. Living Standard. URL: <a href="https://dom.spec.whatwg.org/">https://dom.spec.whatwg.org/</a>
+    </dd><dt id="bib-dpub-aria-1-0">[DPUB-ARIA-1.0]</dt><dd>
+      <a href="https://www.w3.org/TR/dpub-aria-1.0/"><cite>Digital Publishing WAI-ARIA Module 1.0</cite></a>. Matt Garrish; Tzviya Siegman; Markus Gylling; Shane McCarron.  W3C. 14 December 2017. W3C Recommendation. URL: <a href="https://www.w3.org/TR/dpub-aria-1.0/">https://www.w3.org/TR/dpub-aria-1.0/</a>
+    </dd><dt id="bib-html">[HTML]</dt><dd>
+      <a href="https://html.spec.whatwg.org/multipage/"><cite>HTML Standard</cite></a>. Anne van Kesteren; Domenic Denicola; Dominic Farolino; Ian Hickson; Philip Jägenstedt; Simon Pieters.  WHATWG. Living Standard. URL: <a href="https://html.spec.whatwg.org/multipage/">https://html.spec.whatwg.org/multipage/</a>
+    </dd><dt id="bib-infra">[infra]</dt><dd>
+      <a href="https://infra.spec.whatwg.org/"><cite>Infra Standard</cite></a>. Anne van Kesteren; Domenic Denicola.  WHATWG. Living Standard. URL: <a href="https://infra.spec.whatwg.org/">https://infra.spec.whatwg.org/</a>
+    </dd><dt id="bib-mathml3">[MathML3]</dt><dd>
+      <a href="https://www.w3.org/TR/MathML3/"><cite>Mathematical Markup Language (MathML) Version 3.0 2nd Edition</cite></a>. David Carlisle; Patrick D F Ion; Robert R Miner.  W3C. 10 April 2014. W3C Recommendation. URL: <a href="https://www.w3.org/TR/MathML3/">https://www.w3.org/TR/MathML3/</a>
+    </dd><dt id="bib-permissions-policy">[permissions-policy]</dt><dd>
+      <a href="https://www.w3.org/TR/permissions-policy-1/"><cite>Permissions Policy</cite></a>. Ian Clelland; Ari Chivukula.  W3C. 26 October 2026. W3C Working Draft. URL: <a href="https://www.w3.org/TR/permissions-policy-1/">https://www.w3.org/TR/permissions-policy-1/</a>
+    </dd><dt id="bib-rfc2119">[RFC2119]</dt><dd>
+      <a href="https://www.rfc-editor.org/info/rfc2119/"><cite>Key words for use in RFCs to Indicate Requirement Levels</cite></a>. S. Bradner.  IETF. March 1997. Best Current Practice. URL: <a href="https://www.rfc-editor.org/info/rfc2119/">https://www.rfc-editor.org/info/rfc2119/</a>
+    </dd><dt id="bib-rfc8174">[RFC8174]</dt><dd>
+      <a href="https://www.rfc-editor.org/info/rfc8174/"><cite>Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words</cite></a>. B. Leiba.  IETF. May 2017. Best Current Practice. URL: <a href="https://www.rfc-editor.org/info/rfc8174/">https://www.rfc-editor.org/info/rfc8174/</a>
+    </dd><dt id="bib-role-attribute">[ROLE-ATTRIBUTE]</dt><dd>
+      <a href="https://www.w3.org/TR/role-attribute/"><cite>Role Attribute 1.0</cite></a>. Shane McCarron et al.  W3C. 28 March 2013. W3C Recommendation. URL: <a href="https://www.w3.org/TR/role-attribute/">https://www.w3.org/TR/role-attribute/</a>
+    </dd><dt id="bib-selectors-4">[SELECTORS-4]</dt><dd>
+      <a href="https://www.w3.org/TR/selectors-4/"><cite>Selectors Level 4</cite></a>. Elika Etemad; Tab Atkins Jr. W3C. 22 January 2026. W3C Working Draft. URL: <a href="https://www.w3.org/TR/selectors-4/">https://www.w3.org/TR/selectors-4/</a>
+    </dd><dt id="bib-svg2">[SVG2]</dt><dd>
+      <a href="https://www.w3.org/TR/SVG2/"><cite>Scalable Vector Graphics (SVG) 2</cite></a>. Karl Dubost; Dirk Schulze; Divyansh Mangal; Virali Purbey.  W3C. 6 October 2026. W3C Candidate Recommendation. URL: <a href="https://www.w3.org/TR/SVG2/">https://www.w3.org/TR/SVG2/</a>
+    </dd><dt id="bib-uievents-key">[uievents-key]</dt><dd>
+      <a href="https://www.w3.org/TR/uievents-key/"><cite>UI Events KeyboardEvent key Values</cite></a>. Travis Leithead; Gary Kacmarcik.  W3C. 22 April 2025. W3C Recommendation. URL: <a href="https://www.w3.org/TR/uievents-key/">https://www.w3.org/TR/uievents-key/</a>
+    </dd><dt id="bib-webidl">[WEBIDL]</dt><dd>
+      <a href="https://webidl.spec.whatwg.org/"><cite>Web IDL Standard</cite></a>. Edgar Chen; Timothy Gu.  WHATWG. Living Standard. URL: <a href="https://webidl.spec.whatwg.org/">https://webidl.spec.whatwg.org/</a>
+    </dd><dt id="bib-xml-names">[XML-NAMES]</dt><dd>
+      <a href="https://www.w3.org/TR/xml-names/"><cite>Namespaces in XML 1.0 (Third Edition)</cite></a>. Tim Bray; Dave Hollander; Andrew Layman; Richard Tobin; Henry Thompson et al.  W3C. 8 December 2009. W3C Recommendation. URL: <a href="https://www.w3.org/TR/xml-names/">https://www.w3.org/TR/xml-names/</a>
+    </dd></dl>
+  </section><section id="informative-references"><div class="header-wrapper"><h3 id="d-2-informative-references"><bdi class="secno">D.2 </bdi>Informative references</h3><a class="self-link" href="#informative-references" aria-label="Permalink for Appendix D.2"></a></div>
+    
+    <dl class="bibliography"><dt id="bib-at-spi">[AT-SPI]</dt><dd>
+      <a href="https://gnome.pages.gitlab.gnome.org/at-spi2-core/libatspi/"><cite>Assistive Technology Service Provider Interface</cite></a>.  The GNOME Project. URL: <a href="https://gnome.pages.gitlab.gnome.org/at-spi2-core/libatspi/">https://gnome.pages.gitlab.gnome.org/at-spi2-core/libatspi/</a>
+    </dd><dt id="bib-atk">[ATK]</dt><dd>
+      <a href="https://developer.gnome.org/atk/stable/"><cite>ATK - Accessibility Toolkit</cite></a>.  The GNOME Project. URL: <a href="https://developer.gnome.org/atk/stable/">https://developer.gnome.org/atk/stable/</a>
+    </dd><dt id="bib-axapi">[AXAPI]</dt><dd>
+      <a href="https://developer.apple.com/documentation/appkit/nsaccessibility"><cite>The NSAccessibility Protocol for macOS</cite></a>.  Apple, Inc. URL: <a href="https://developer.apple.com/documentation/appkit/nsaccessibility">https://developer.apple.com/documentation/appkit/nsaccessibility</a>
+    </dd><dt id="bib-design-principles">[design-principles]</dt><dd>
+      <a href="https://www.w3.org/TR/design-principles/"><cite>Web Platform Design Principles</cite></a>. Jeffrey Yasskin.  W3C. 24 November 2026. W3C Working Group Note. URL: <a href="https://www.w3.org/TR/design-principles/">https://www.w3.org/TR/design-principles/</a>
+    </dd><dt id="bib-fingerprinting-guidance">[fingerprinting-guidance]</dt><dd>
+      <a href="https://www.w3.org/TR/fingerprinting-guidance/"><cite>Mitigating Browser Fingerprinting in Web Specifications</cite></a>. Nick Doty; Tom Ritter.  W3C. 25 September 2025. W3C Working Group Note. URL: <a href="https://www.w3.org/TR/fingerprinting-guidance/">https://www.w3.org/TR/fingerprinting-guidance/</a>
+    </dd><dt id="bib-html-aria">[HTML-ARIA]</dt><dd>
+      <a href="https://www.w3.org/TR/html-aria/"><cite>ARIA in HTML</cite></a>. Patrick Lauke; Scott O'Hara.  W3C. 11 August 2026. W3C Recommendation. URL: <a href="https://www.w3.org/TR/html-aria/">https://www.w3.org/TR/html-aria/</a>
+    </dd><dt id="bib-iaccessible2">[IAccessible2]</dt><dd>
+      <a href="https://wiki.linuxfoundation.org/accessibility/iaccessible2/"><cite>IAccessible2</cite></a>.  Linux Foundation. URL: <a href="https://wiki.linuxfoundation.org/accessibility/iaccessible2/">https://wiki.linuxfoundation.org/accessibility/iaccessible2/</a>
+    </dd><dt id="bib-msaa">[MSAA]</dt><dd>
+      <a href="https://docs.microsoft.com/en-us/windows/win32/winauto/microsoft-active-accessibility"><cite>Microsoft Active Accessibility (MSAA)</cite></a>.  Microsoft Corporation. URL: <a href="https://docs.microsoft.com/en-us/windows/win32/winauto/microsoft-active-accessibility">https://docs.microsoft.com/en-us/windows/win32/winauto/microsoft-active-accessibility</a>
+    </dd><dt id="bib-ui-automation">[UI-AUTOMATION]</dt><dd>
+      <a href="https://docs.microsoft.com/en-us/windows/win32/winauto/ui-automation-specification"><cite>UI Automation</cite></a>.  Microsoft Corporation. URL: <a href="https://docs.microsoft.com/en-us/windows/win32/winauto/ui-automation-specification">https://docs.microsoft.com/en-us/windows/win32/winauto/ui-automation-specification</a>
+    </dd><dt id="bib-uia-express">[UIA-EXPRESS]</dt><dd>
+      <a href="https://docs.microsoft.com/en-us/windows/win32/winauto/iaccessibleex"><cite>The IAccessibleEx Interface</cite></a>.  Microsoft Corporation. URL: <a href="https://docs.microsoft.com/en-us/windows/win32/winauto/iaccessibleex">https://docs.microsoft.com/en-us/windows/win32/winauto/iaccessibleex</a>
+    </dd><dt id="bib-wai-aria-1-2">[wai-aria-1.2]</dt><dd>
+      <a href="https://www.w3.org/TR/wai-aria-1.2/"><cite>Accessible Rich Internet Applications (WAI-ARIA) 1.2</cite></a>. Joanmarie Diggs; James Nurthen; Michael Cooper; Carolyn MacLeod.  W3C. 6 June 2023. W3C Recommendation. URL: <a href="https://www.w3.org/TR/wai-aria-1.2/">https://www.w3.org/TR/wai-aria-1.2/</a>
+    </dd><dt id="bib-wcag21">[WCAG21]</dt><dd>
+      <a href="https://www.w3.org/TR/WCAG21/"><cite>Web Content Accessibility Guidelines (WCAG) 2.1</cite></a>. Michael Cooper; Andrew Kirkpatrick; Joshue O'Connor; Alastair Campbell.  W3C. 6 May 2025. W3C Recommendation. URL: <a href="https://www.w3.org/TR/WCAG21/">https://www.w3.org/TR/WCAG21/</a>
+    </dd><dt id="bib-xmlschema11-2">[XMLSCHEMA11-2]</dt><dd>
+      <a href="https://www.w3.org/TR/xmlschema11-2/"><cite>W3C XML Schema Definition Language (XSD) 1.1 Part 2: Datatypes</cite></a>. David Peterson; Sandy Gao; Ashok Malhotra; Michael Sperberg-McQueen; Henry Thompson; Paul V. Biron et al.  W3C. 5 April 2012. W3C Recommendation. URL: <a href="https://www.w3.org/TR/xmlschema11-2/">https://www.w3.org/TR/xmlschema11-2/</a>
+    </dd></dl>
+  </section></section><p role="navigation" id="back-to-top">
+    <a href="#title"><abbr title="Back to Top">↑</abbr></a>
+  </p><svg class="respec-copy-sprite" aria-hidden="true"><symbol id="respec-copy-icon" viewBox="0 0 14 16"><path fill-rule="evenodd" d="M2 13h4v1H2v-1zm5-6H2v1h5V7zm2 3V8l-3 3 3 3v-2h5v-2H9zM4.5 9H2v1h2.5V9zM2 12h2.5v-1H2v1zm9 1h1v2c-.02.28-.11.52-.3.7-.19.18-.42.28-.7.3H1c-.55 0-1-.45-1-1V4c0-.55.45-1 1-1h3c0-1.11.89-2 2-2 1.11 0 2 .89 2 2h3c.55 0 1 .45 1 1v5h-1V6H1v9h10v-2zM2 5h8c0-.55-.45-1-1-1H8c-.55 0-1-.45-1-1s-.45-1-1-1-1 .45-1 1-.45 1-1 1H3c-.55 0-1 .45-1 1z"></path></symbol><symbol id="respec-copy-check" viewBox="0 0 64 64"><path d="M55 17a3 3 0 0 1 0 4L26 50a3 3 0 0 1-4 0L9 37a3 3 0 1 1 4-4l11 11 27-27a3 3 0 0 1 4 0z"></path></symbol></svg><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-accessibility-api" aria-label="Details for definition: Accessibility API">
       <span class="caret"></span>
       <div>
         <a class="self-link" href="#dfn-accessibility-api" aria-label="Permalink for definition: Accessibility API. Activate to close this dialog.">Permalink</a>
@@ -18863,6 +18967,8 @@ el.<span class="hljs-title function_">getAttribute</span>(<span class="hljs-stri
       <a href="#ref-for-dfn-live-region-8" title="§ aria-busy">§ aria-busy</a> 
     </li><li>
       <a href="#ref-for-dfn-live-region-9" title="§ aria-live">§ aria-live</a> 
+    </li><li>
+      <a href="#ref-for-dfn-live-region-10" title="§ 11. Security Considerations">§ 11. Security Considerations</a> 
     </li>
   </ul> <p><b id="dfn-panel-lt-heading-dfn-live-region">Possible linking syntaxes:</b></p><ul class="dfn-panel-lt" aria-labelledby="dfn-panel-lt-heading-dfn-live-region">
       <li><button type="button" class="dfn-panel-copy-btn">
@@ -20016,6 +20122,8 @@ el.<span class="hljs-title function_">getAttribute</span>(<span class="hljs-stri
       <ul class="dfn-panel-refs">
     <li>
       <a href="#ref-for-dfn-aria-notify-1" title="§ 10.2 Interface Mixin ARIANotifyMixin">§ 10.2 Interface Mixin ARIANotifyMixin</a> 
+    </li><li>
+      <a href="#ref-for-dfn-aria-notify-2" title="§ 11. Security Considerations">§ 11. Security Considerations</a> 
     </li>
   </ul> 
     </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dom-ariamixin-role" aria-label="Details for definition: role">
@@ -21062,86 +21170,162 @@ el.<span class="hljs-title function_">getAttribute</span>(<span class="hljs-stri
     <symbol id="respec-dfn-panel-copy-icon" viewBox="0 0 14 16">
       <path fill-rule="evenodd" d="M2 13h4v1H2v-1zm5-6H2v1h5V7zm2 3V8l-3 3 3 3v-2h5v-2H9zM4.5 9H2v1h2.5V9zM2 12h2.5v-1H2v1zm9 1h1v2c-.02.28-.11.52-.3.7-.19.18-.42.28-.7.3H1c-.55 0-1-.45-1-1V4c0-.55.45-1 1-1h3c0-1.11.89-2 2-2 1.11 0 2 .89 2 2h3c.55 0 1 .45 1 1v5h-1V6H1v9h10v-2zM2 5h8c0-.55-.45-1-1-1H8c-.55 0-1-.45-1-1s-.45-1-1-1-1 .45-1 1-.45 1-1 1H3c-.55 0-1 .45-1 1z"></path>
     </symbol>
-  </svg><script id="respec-copy-paste">
-    document.querySelectorAll(".respec-button-copy-paste").forEach(function(btn) {
-      btn.addEventListener("click", function() {
-        var pre = this.closest("pre");
-        if (!pre) return;
-        var sel = this.dataset.copyHeader;
-        var clone = pre.cloneNode(true);
-        if (sel) { var h = clone.querySelector(sel); if (h) h.remove(); }
-        navigator.clipboard.writeText(clone.textContent);
-      });
+  </svg><script id="respec-copy-paste">(() => {
+// @ts-check
+if (typeof document.respec?.ready?.then === "function") {
+  document.respec.ready.then(setupClipboard);
+} else {
+  setupClipboard();
+}
+
+function setupClipboard() {
+  const latestWrite = new WeakMap();
+  const timers = new WeakMap();
+
+  // Created up front: a live region that is created and filled in the same
+  // click is often not announced. It goes first in the body, so a page the
+  // browser saves holds it before this script runs again. ReSpec's own save
+  // drops it (removeOnSave), and the saved page's script makes a new one.
+  /** @type {HTMLElement} */
+  const status =
+    document.getElementById("respec-copy-status") ?? createStatus();
+
+  // A page saved by the browser during a confirmation keeps the attributes and
+  // the announcement text, but not the timer that would remove them. In a saved
+  // page this script runs while the page is still loading, before every button
+  // is parsed, so clean again once the page has loaded, leaving the buttons
+  // this script has confirmed.
+  const clearSavedConfirmations = () => {
+    document.querySelectorAll(".respec-button-copy-paste").forEach(button => {
+      if (timers.has(button)) return;
+      button.removeAttribute("data-copy-state");
+      button.removeAttribute("data-label");
     });
-  </script><section id="references" class="appendix"><div class="header-wrapper"><h2 id="d-references"><bdi class="secno">D. </bdi>References</h2><a class="self-link" href="#references" aria-label="Permalink for Appendix D."></a></div><section id="normative-references"><div class="header-wrapper"><h3 id="d-1-normative-references"><bdi class="secno">D.1 </bdi>Normative references</h3><a class="self-link" href="#normative-references" aria-label="Permalink for Appendix D.1"></a></div>
-    
-    <dl class="bibliography"><dt id="bib-accname-1-2">[ACCNAME-1.2]</dt><dd>
-      <a href="https://www.w3.org/TR/accname-1.2/"><cite>Accessible Name and Description Computation 1.2</cite></a>. Bryan Garaventa; Melanie Sumner.  W3C. 4 November 2026. W3C Working Draft. URL: <a href="https://www.w3.org/TR/accname-1.2/">https://www.w3.org/TR/accname-1.2/</a>
-    </dd><dt id="bib-core-aam">[CORE-AAM]</dt><dd>
-      <a href="https://www.w3.org/TR/core-aam-1.1/"><cite>Core Accessibility API Mappings 1.1</cite></a>. Joanmarie Diggs; Joseph Scheuhammer; Richard Schwerdtfeger; Michael Cooper; Andi Snow-Weaver; Aaron Leventhal.  W3C. 14 December 2017. W3C Recommendation. URL: <a href="https://www.w3.org/TR/core-aam-1.1/">https://www.w3.org/TR/core-aam-1.1/</a>
-    </dd><dt id="bib-core-aam-1-2">[CORE-AAM-1.2]</dt><dd>
-      <a href="https://www.w3.org/TR/core-aam-1.2/"><cite>Core Accessibility API Mappings 1.2</cite></a>. Valerie Young; Cynthia Shelly.  W3C. 5 November 2026. CRD. URL: <a href="https://www.w3.org/TR/core-aam-1.2/">https://www.w3.org/TR/core-aam-1.2/</a>
-    </dd><dt id="bib-dom">[DOM]</dt><dd>
-      <a href="https://dom.spec.whatwg.org/"><cite>DOM Standard</cite></a>. Anne van Kesteren.  WHATWG. Living Standard. URL: <a href="https://dom.spec.whatwg.org/">https://dom.spec.whatwg.org/</a>
-    </dd><dt id="bib-dpub-aria-1-0">[DPUB-ARIA-1.0]</dt><dd>
-      <a href="https://www.w3.org/TR/dpub-aria-1.0/"><cite>Digital Publishing WAI-ARIA Module 1.0</cite></a>. Matt Garrish; Tzviya Siegman; Markus Gylling; Shane McCarron.  W3C. 14 December 2017. W3C Recommendation. URL: <a href="https://www.w3.org/TR/dpub-aria-1.0/">https://www.w3.org/TR/dpub-aria-1.0/</a>
-    </dd><dt id="bib-html">[HTML]</dt><dd>
-      <a href="https://html.spec.whatwg.org/multipage/"><cite>HTML Standard</cite></a>. Anne van Kesteren; Domenic Denicola; Dominic Farolino; Ian Hickson; Philip Jägenstedt; Simon Pieters.  WHATWG. Living Standard. URL: <a href="https://html.spec.whatwg.org/multipage/">https://html.spec.whatwg.org/multipage/</a>
-    </dd><dt id="bib-infra">[infra]</dt><dd>
-      <a href="https://infra.spec.whatwg.org/"><cite>Infra Standard</cite></a>. Anne van Kesteren; Domenic Denicola.  WHATWG. Living Standard. URL: <a href="https://infra.spec.whatwg.org/">https://infra.spec.whatwg.org/</a>
-    </dd><dt id="bib-mathml3">[MathML3]</dt><dd>
-      <a href="https://www.w3.org/TR/MathML3/"><cite>Mathematical Markup Language (MathML) Version 3.0 2nd Edition</cite></a>. David Carlisle; Patrick D F Ion; Robert R Miner.  W3C. 10 April 2014. W3C Recommendation. URL: <a href="https://www.w3.org/TR/MathML3/">https://www.w3.org/TR/MathML3/</a>
-    </dd><dt id="bib-permissions-policy">[permissions-policy]</dt><dd>
-      <a href="https://www.w3.org/TR/permissions-policy-1/"><cite>Permissions Policy</cite></a>. Ian Clelland; Ari Chivukula.  W3C. 26 October 2026. W3C Working Draft. URL: <a href="https://www.w3.org/TR/permissions-policy-1/">https://www.w3.org/TR/permissions-policy-1/</a>
-    </dd><dt id="bib-rfc2119">[RFC2119]</dt><dd>
-      <a href="https://www.rfc-editor.org/info/rfc2119/"><cite>Key words for use in RFCs to Indicate Requirement Levels</cite></a>. S. Bradner.  IETF. March 1997. Best Current Practice. URL: <a href="https://www.rfc-editor.org/info/rfc2119/">https://www.rfc-editor.org/info/rfc2119/</a>
-    </dd><dt id="bib-rfc8174">[RFC8174]</dt><dd>
-      <a href="https://www.rfc-editor.org/info/rfc8174/"><cite>Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words</cite></a>. B. Leiba.  IETF. May 2017. Best Current Practice. URL: <a href="https://www.rfc-editor.org/info/rfc8174/">https://www.rfc-editor.org/info/rfc8174/</a>
-    </dd><dt id="bib-role-attribute">[ROLE-ATTRIBUTE]</dt><dd>
-      <a href="https://www.w3.org/TR/role-attribute/"><cite>Role Attribute 1.0</cite></a>. Shane McCarron et al.  W3C. 28 March 2013. W3C Recommendation. URL: <a href="https://www.w3.org/TR/role-attribute/">https://www.w3.org/TR/role-attribute/</a>
-    </dd><dt id="bib-selectors-4">[SELECTORS-4]</dt><dd>
-      <a href="https://www.w3.org/TR/selectors-4/"><cite>Selectors Level 4</cite></a>. Elika Etemad; Tab Atkins Jr. W3C. 22 January 2026. W3C Working Draft. URL: <a href="https://www.w3.org/TR/selectors-4/">https://www.w3.org/TR/selectors-4/</a>
-    </dd><dt id="bib-svg2">[SVG2]</dt><dd>
-      <a href="https://www.w3.org/TR/SVG2/"><cite>Scalable Vector Graphics (SVG) 2</cite></a>. Karl Dubost; Dirk Schulze; Divyansh Mangal; Virali Purbey.  W3C. 6 October 2026. W3C Candidate Recommendation. URL: <a href="https://www.w3.org/TR/SVG2/">https://www.w3.org/TR/SVG2/</a>
-    </dd><dt id="bib-uievents-key">[uievents-key]</dt><dd>
-      <a href="https://www.w3.org/TR/uievents-key/"><cite>UI Events KeyboardEvent key Values</cite></a>. Travis Leithead; Gary Kacmarcik.  W3C. 22 April 2025. W3C Recommendation. URL: <a href="https://www.w3.org/TR/uievents-key/">https://www.w3.org/TR/uievents-key/</a>
-    </dd><dt id="bib-webidl">[WEBIDL]</dt><dd>
-      <a href="https://webidl.spec.whatwg.org/"><cite>Web IDL Standard</cite></a>. Edgar Chen; Timothy Gu.  WHATWG. Living Standard. URL: <a href="https://webidl.spec.whatwg.org/">https://webidl.spec.whatwg.org/</a>
-    </dd><dt id="bib-xml-names">[XML-NAMES]</dt><dd>
-      <a href="https://www.w3.org/TR/xml-names/"><cite>Namespaces in XML 1.0 (Third Edition)</cite></a>. Tim Bray; Dave Hollander; Andrew Layman; Richard Tobin; Henry Thompson et al.  W3C. 8 December 2009. W3C Recommendation. URL: <a href="https://www.w3.org/TR/xml-names/">https://www.w3.org/TR/xml-names/</a>
-    </dd></dl>
-  </section><section id="informative-references"><div class="header-wrapper"><h3 id="d-2-informative-references"><bdi class="secno">D.2 </bdi>Informative references</h3><a class="self-link" href="#informative-references" aria-label="Permalink for Appendix D.2"></a></div>
-    
-    <dl class="bibliography"><dt id="bib-at-spi">[AT-SPI]</dt><dd>
-      <a href="https://gnome.pages.gitlab.gnome.org/at-spi2-core/libatspi/"><cite>Assistive Technology Service Provider Interface</cite></a>.  The GNOME Project. URL: <a href="https://gnome.pages.gitlab.gnome.org/at-spi2-core/libatspi/">https://gnome.pages.gitlab.gnome.org/at-spi2-core/libatspi/</a>
-    </dd><dt id="bib-atk">[ATK]</dt><dd>
-      <a href="https://developer.gnome.org/atk/stable/"><cite>ATK - Accessibility Toolkit</cite></a>.  The GNOME Project. URL: <a href="https://developer.gnome.org/atk/stable/">https://developer.gnome.org/atk/stable/</a>
-    </dd><dt id="bib-axapi">[AXAPI]</dt><dd>
-      <a href="https://developer.apple.com/documentation/appkit/nsaccessibility"><cite>The NSAccessibility Protocol for macOS</cite></a>.  Apple, Inc. URL: <a href="https://developer.apple.com/documentation/appkit/nsaccessibility">https://developer.apple.com/documentation/appkit/nsaccessibility</a>
-    </dd><dt id="bib-design-principles">[design-principles]</dt><dd>
-      <a href="https://www.w3.org/TR/design-principles/"><cite>Web Platform Design Principles</cite></a>. Jeffrey Yasskin.  W3C. 24 November 2026. W3C Working Group Note. URL: <a href="https://www.w3.org/TR/design-principles/">https://www.w3.org/TR/design-principles/</a>
-    </dd><dt id="bib-fingerprinting-guidance">[fingerprinting-guidance]</dt><dd>
-      <a href="https://www.w3.org/TR/fingerprinting-guidance/"><cite>Mitigating Browser Fingerprinting in Web Specifications</cite></a>. Nick Doty; Tom Ritter.  W3C. 25 September 2025. W3C Working Group Note. URL: <a href="https://www.w3.org/TR/fingerprinting-guidance/">https://www.w3.org/TR/fingerprinting-guidance/</a>
-    </dd><dt id="bib-html-aria">[HTML-ARIA]</dt><dd>
-      <a href="https://www.w3.org/TR/html-aria/"><cite>ARIA in HTML</cite></a>. Patrick Lauke; Scott O'Hara.  W3C. 11 August 2026. W3C Recommendation. URL: <a href="https://www.w3.org/TR/html-aria/">https://www.w3.org/TR/html-aria/</a>
-    </dd><dt id="bib-iaccessible2">[IAccessible2]</dt><dd>
-      <a href="https://wiki.linuxfoundation.org/accessibility/iaccessible2/"><cite>IAccessible2</cite></a>.  Linux Foundation. URL: <a href="https://wiki.linuxfoundation.org/accessibility/iaccessible2/">https://wiki.linuxfoundation.org/accessibility/iaccessible2/</a>
-    </dd><dt id="bib-msaa">[MSAA]</dt><dd>
-      <a href="https://docs.microsoft.com/en-us/windows/win32/winauto/microsoft-active-accessibility"><cite>Microsoft Active Accessibility (MSAA)</cite></a>.  Microsoft Corporation. URL: <a href="https://docs.microsoft.com/en-us/windows/win32/winauto/microsoft-active-accessibility">https://docs.microsoft.com/en-us/windows/win32/winauto/microsoft-active-accessibility</a>
-    </dd><dt id="bib-ui-automation">[UI-AUTOMATION]</dt><dd>
-      <a href="https://docs.microsoft.com/en-us/windows/win32/winauto/ui-automation-specification"><cite>UI Automation</cite></a>.  Microsoft Corporation. URL: <a href="https://docs.microsoft.com/en-us/windows/win32/winauto/ui-automation-specification">https://docs.microsoft.com/en-us/windows/win32/winauto/ui-automation-specification</a>
-    </dd><dt id="bib-uia-express">[UIA-EXPRESS]</dt><dd>
-      <a href="https://docs.microsoft.com/en-us/windows/win32/winauto/iaccessibleex"><cite>The IAccessibleEx Interface</cite></a>.  Microsoft Corporation. URL: <a href="https://docs.microsoft.com/en-us/windows/win32/winauto/iaccessibleex">https://docs.microsoft.com/en-us/windows/win32/winauto/iaccessibleex</a>
-    </dd><dt id="bib-wai-aria-1-2">[wai-aria-1.2]</dt><dd>
-      <a href="https://www.w3.org/TR/wai-aria-1.2/"><cite>Accessible Rich Internet Applications (WAI-ARIA) 1.2</cite></a>. Joanmarie Diggs; James Nurthen; Michael Cooper; Carolyn MacLeod.  W3C. 6 June 2023. W3C Recommendation. URL: <a href="https://www.w3.org/TR/wai-aria-1.2/">https://www.w3.org/TR/wai-aria-1.2/</a>
-    </dd><dt id="bib-wcag21">[WCAG21]</dt><dd>
-      <a href="https://www.w3.org/TR/WCAG21/"><cite>Web Content Accessibility Guidelines (WCAG) 2.1</cite></a>. Michael Cooper; Andrew Kirkpatrick; Joshue O'Connor; Alastair Campbell.  W3C. 6 May 2025. W3C Recommendation. URL: <a href="https://www.w3.org/TR/WCAG21/">https://www.w3.org/TR/WCAG21/</a>
-    </dd><dt id="bib-xmlschema11-2">[XMLSCHEMA11-2]</dt><dd>
-      <a href="https://www.w3.org/TR/xmlschema11-2/"><cite>W3C XML Schema Definition Language (XSD) 1.1 Part 2: Datatypes</cite></a>. David Peterson; Sandy Gao; Ashok Malhotra; Michael Sperberg-McQueen; Henry Thompson; Paul V. Biron et al.  W3C. 5 April 2012. W3C Recommendation. URL: <a href="https://www.w3.org/TR/xmlschema11-2/">https://www.w3.org/TR/xmlschema11-2/</a>
-    </dd></dl>
-  </section></section><p role="navigation" id="back-to-top">
-    <a href="#title"><abbr title="Back to Top">↑</abbr></a>
-  </p><script id="respec-highlight-vars">(() => {
+  };
+  clearSavedConfirmations();
+  document.addEventListener("DOMContentLoaded", clearSavedConfirmations);
+  status.textContent = "";
+
+  // Capture phase, so an author's container that stops propagation cannot
+  // stop the copy.
+  document.addEventListener("click", onClick, true);
+
+  // Last, so the buttons show only once the listener is in place, and only on
+  // a page with the clipboard API (a saved file served over plain http has
+  // none). An adopted style sheet is not saved with the page, so a saved copy
+  // shows its buttons only while its own script runs. A browser without
+  // adopted style sheets gets a style element that ReSpec drops when it saves.
+  if (navigator.clipboard) {
+    const rule =
+      "@media not print { .respec-button-copy-paste { display: grid; } }";
+    try {
+      const sheet = new CSSStyleSheet();
+      sheet.replaceSync(rule);
+      document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
+    } catch {
+      const style = document.createElement("style");
+      style.className = "removeOnSave";
+      document.head.append(style);
+      // Inserted through the style sheet, so the rule is not in the markup that
+      // a browser saves.
+      style.sheet?.insertRule(rule);
+    }
+  }
+
+  /** The span is written with its role before it enters the page, so it is announced. */
+  function createStatus() {
+    const span = document.createElement("span");
+    span.id = "respec-copy-status";
+    span.className = "respec-visually-hidden removeOnSave";
+    span.setAttribute("role", "status");
+    document.body.prepend(span);
+    return span;
+  }
+
+  /** @param {MouseEvent} event */
+  function onClick(event) {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const button = /** @type {HTMLElement | null} */ (
+      target.closest(".respec-button-copy-paste")
+    );
+    if (!button) return;
+    const text = getCopyText(button);
+    if (text === null) return;
+    if (!navigator.clipboard) {
+      console.warn(
+        "Copying needs a secure page, such as one served over https."
+      );
+      return;
+    }
+    // Claim a copy only once the clipboard has taken the text. A write is
+    // refused in a cross-origin frame or with the permission denied. Two
+    // clicks can leave writes pending together, and only the newest reports.
+    const write = (latestWrite.get(button) ?? 0) + 1;
+    latestWrite.set(button, write);
+    navigator.clipboard.writeText(text).then(
+      () => {
+        if (latestWrite.get(button) === write) acknowledge(button, "copied");
+      },
+      error => {
+        console.warn("Could not write to the clipboard.", error);
+        if (latestWrite.get(button) === write) acknowledge(button, "failed");
+      }
+    );
+  }
+
+  /**
+   * The text a button copies: its code block, minus the part it says to ignore.
+   * @param {HTMLElement} button
+   * @returns {string | null}
+   */
+  function getCopyText(button) {
+    const pre = button.closest("pre");
+    if (!pre) return null;
+    const clone = /** @type {HTMLElement} */ (pre.cloneNode(true));
+    const ignoreSelector = button.dataset.copyIgnore;
+    if (ignoreSelector) clone.querySelector(ignoreSelector)?.remove();
+    return clone.textContent;
+  }
+
+  /**
+   * Announce an outcome and show it on the button for a moment.
+   * @param {HTMLElement} button
+   * @param {"copied" | "failed"} outcome
+   */
+  function acknowledge(button, outcome) {
+    const label =
+      (outcome === "copied"
+        ? button.dataset.copiedLabel
+        : button.dataset.failedLabel) || "";
+    if (typeof button.ariaNotify === "function") {
+      button.ariaNotify(label);
+    } else {
+      // A live region ignores an unchanged string, so alternate a zero-width space.
+      status.textContent =
+        status.textContent === label ? `${label}\u200B` : label;
+    }
+    // The label stays on the button after the message ends, so the bubble keeps
+    // its text while it fades out.
+    button.dataset.label = label;
+    // A new result replaces the one on show and the timer that would end it.
+    clearTimeout(timers.get(button));
+    button.dataset.copyState = outcome;
+    timers.set(
+      button,
+      setTimeout(() => {
+        delete button.dataset.copyState;
+        // The live region is shared, so another button's message may still be showing.
+        if (
+          !document.querySelector(".respec-button-copy-paste[data-copy-state]")
+        ) {
+          status.textContent = "";
+        }
+      }, 1200)
+    );
+  }
+}
+})()</script><script id="respec-highlight-vars">(() => {
 // @ts-check
 
 if (document.respec) {
