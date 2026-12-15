@@ -875,11 +875,6 @@
           Attaching a role gives <a>assistive technologies</a> information about how to handle each element. When <abbr title="Accessible Rich Internet Application">WAI-ARIA</abbr> roles override host
           language semantics, there are no changes in the <abbr title="Document Object Model">DOM</abbr>, only in the <a class="termref">accessibility tree</a>.
         </p>
-        <p>
-          User agents MUST use the first token in the sequence of tokens in the <a><code>role</code> attribute</a> value that matches the name of any non-abstract
-          <abbr title="Accessible Internet Application">WAI-ARIA</abbr> <a>role</a>. Refer to the section on <a><code>role</code> attribute</a> implementation in
-          <a href="#host_general_role">Host Languages</a> for further details.
-        </p>
       </section>
       <section id="introstates">
         <h2><abbr title="Accessible Rich Internet Applications">WAI-ARIA</abbr> States and Properties</h2>
@@ -1920,9 +1915,9 @@
             <!-- keep the following paragraphs synced with the similar paragraphs in #main and #contentinfo-->
             <p>The author SHOULD mark no more than one <a>element</a> on a page with the <code>banner</code> <a>role</a>.</p>
             <p class="note">
-              Because <code>document</code> and <code>application</code> elements can be nested in the <abbr title="Document Object Model">DOM</abbr>, they can have multiple
-              <code>banner</code> elements as <abbr title="Document Object Model">DOM</abbr> descendants, assuming each of those is associated with different document nodes, either by a DOM nesting
-              (e.g., <rref>document</rref> within <rref>document</rref>) or by use of the <pref>aria-owns</pref> <a>attribute</a>.
+              Because <code>document</code> and <code>application</code> elements can be nested in the <abbr title="Document Object Model">DOM</abbr>, a single page can have multiple
+              <code>banner</code> elements as <abbr title="Document Object Model">DOM</abbr> descendants, assuming each instance of the <code>banner</code> role is associated with a different nested
+              document node. The association can be made either by a DOM nesting (e.g., <rref>banner</rref> within <rref>document</rref>) or by use of the <pref>aria-owns</pref> attribute.
             </p>
           </div>
           <table class="def">
@@ -3327,9 +3322,10 @@
             <!-- keep the following paragraphs synced with the similar paragraphs in #banner and #main -->
             <p>The author SHOULD mark no more than one <a>element</a> on a page with the <code>contentinfo</code> role.</p>
             <p class="note">
-              Because <code>document</code> and <code>application</code> elements can be nested in the <abbr title="Document Object Model">DOM</abbr>, they can have multiple
-              <code>contentinfo</code> elements as <abbr title="Document Object Model">DOM</abbr> descendants, assuming each of those is associated with different document nodes, either by a DOM
-              nesting (e.g., <rref>document</rref> within <rref>document</rref>) or by use of the <pref>aria-owns</pref> attribute.
+              Because <code>document</code> and <code>application</code> elements can be nested in the <abbr title="Document Object Model">DOM</abbr>, a single page can have multiple
+              <code>contentinfo</code> elements as <abbr title="Document Object Model">DOM</abbr> descendants, assuming each instance of the <code>contentinfo</code> role is associated with a
+              different nested document node. The association can be made either by a DOM nesting (e.g., <rref>contentinfo</rref> within <rref>document</rref>) or by use of the
+              <pref>aria-owns</pref> attribute.
             </p>
           </div>
           <table class="def">
@@ -4901,10 +4897,10 @@
           <div class="role-description">
             <p>A container for a collection of [=elements=] that form an image. See synonym <rref>img</rref>.</p>
             <p>
-              An <code>img</code> can contain captions and descriptive text, as well as multiple image files that when viewed together give the impression of a single image. An
-              <code>img</code> represents a single graphic within a document, whether or not it is formed by a collection of drawing <a>objects</a>. In order for an element with a <a>role</a> of
-              <code>img</code> to be <a>perceivable</a>, authors MUST provide the element with an <a class="informative">accessible name</a>. This can be done using the <pref>aria-label</pref> or
-              <pref>aria-labelledby</pref> attribute.
+              An element with role <code>image</code> can contain captions and descriptive text, as well as multiple image files that when viewed together give the impression of a single image. An
+              element with role <code>image</code> represents a single graphic within a document, whether or not it is formed by a collection of drawing <a>objects</a>. The <code>image</code>
+              <a>role</a> is used for <a>perceivable</a> content. Authors MUST provide the element with an <a class="informative">accessible name</a>. This can be done using the
+              <pref>aria-label</pref> or <pref>aria-labelledby</pref> attribute.
             </p>
             <div class="note" id="role-image-note-image">
               Note regarding the ARIA 1.3 <code>image</code> role.
@@ -5741,9 +5737,9 @@
             <!-- keep the following paragraphs synced with the similar paragraphs in #banner and #contentinfo -->
             <p>The author SHOULD mark no more than one <a>element</a> on a page with the <code>main</code> role.</p>
             <p class="note">
-              Because <code>document</code> and <code>application</code> elements can be nested in the <abbr title="Document Object Model">DOM</abbr>, they can have multiple <code>main</code> elements
-              as <abbr title="Document Object Model">DOM</abbr> descendants, assuming each of those is associated with different document nodes, either by a DOM nesting (e.g.,
-              <rref>document</rref> within <rref>document</rref>) or by use of the <pref>aria-owns</pref> attribute.
+              Because <code>document</code> and <code>application</code> elements can be nested in the <abbr title="Document Object Model">DOM</abbr>, a single page can have multiple
+              <code>main</code> elements as <abbr title="Document Object Model">DOM</abbr> descendants, assuming each instance of the <code>main</code> role is associated with a different nested
+              document node. The association can be made either by a DOM nesting (e.g., <rref>main</rref> within <rref>document</rref>) or by use of the <pref>aria-owns</pref> attribute.
             </p>
           </div>
           <table class="def">
@@ -13685,7 +13681,7 @@ button.ariaPressed; // null</pre
               This example uses <code>role="alert"</code> (which includes an implicit value of <code>aria-live="assertive"</code>) to indicate that assistive technologies will immediately announce the
               error message rather than completing other queued announcements first. This increases the likelihood that users are aware of the error message before they move focus out of the input.
             </p>
-            <p class="note">This state was deprecated as a global state in ARIA 1.2. It is only supported on <a href="#live_region_roles">live region roles</a>.</p>
+            <p class="note">This property was deprecated as a global property in ARIA 1.2.</p>
           </div>
           <table class="def">
             <caption>
@@ -15813,9 +15809,8 @@ button.ariaPressed; // null</pre
               the <a>assistive technologies</a> would use X equal to the <pref>aria-posinset</pref> <a>attribute</a> and Y equal to the <code>aria-setsize</code> attribute.
             </p>
             <p>
-              If all items up to the current item in a set are present in the document structure, it is not necessary to set this <a>attribute</a>, as the <a>user agent</a> can automatically calculate
-              the position for these items. However, if all previous items in the set are not present in the document structure at a given moment, the author MUST set this <a>attribute</a>to provide
-              an explicit indication of an element's position.
+              If all items in a set are present in the document structure, it is not necessary to set this <a>attribute</a>, as the <a>user agent</a> can automatically calculate the set size. However,
+              if only a portion of the set is present in the document structure at a given moment, the author MUST set this <a>attribute</a> to provide an explicit indication of the set size.
             </p>
             <p>
               When specifying <code>aria-setsize</code>, authors MUST set the value to an integer equal to the number of items in the set. If the total number of items is unknown, authors SHOULD set
@@ -16343,9 +16338,9 @@ button.ariaPressed; // null</pre
             attribute value illegal in the host-language syntax; and
           </li>
           <li>
-            The first name literal of a non-abstract <abbr title="Accessible Rich Internet Applications">WAI-ARIA</abbr> role in the list of tokens in the <a><code>role</code> attribute</a> defines
-            the role according to which the user agent MUST process the element. User Agent processing for roles is defined in the
-            <cite><a href="" class="core-mapping">Core Accessibility API Mappings</a></cite> [[CORE-AAM-1.2]].
+            The first token in the sequence of tokens in the <a><code>role</code> attribute</a> value that is an [=ASCII case-insensitive=] match for the name of a non-abstract
+            <abbr title="Accessible Rich Internet Applications">WAI-ARIA</abbr> role defines the role according to which the user agent MUST process the element. User agent processing for roles is
+            defined in the <cite><a href="" class="core-mapping">Core Accessibility API Mappings</a></cite> [[CORE-AAM-1.2]].
           </li>
         </ul>
       </section>
@@ -17248,7 +17243,17 @@ el.getAttribute("aria-label"); // Returns "Publish"</pre
     </section>
     <section class="informative" id="security-considerations">
       <h2>Security Considerations</h2>
-      <p>This specification introduces no new security considerations.</p>
+      <p>
+        The <a>"aria-notify"</a> permissions policy has a default allowlist of "*". This relaxes the Permission Policy default because requiring embedders to opt in for each frame would leave
+        announcements coming from third-party content inaccessible by default. Cross-origin embedded content can invoke this user-facing channel without explicit delegation, which can cause
+        uncontrolled disruption for users of assistive technologies. An attacker could use this channel to flood users with announcements.
+      </p>
+      <p>
+        Authors who want tighter control can restrict access explicitly, for example with
+        <code>&lt;iframe allow="aria-notify 'none'"&gt;</code> or <code>Permissions-Policy: aria-notify=(self)</code>. This would block both legitimate and malicious announcements, thus should be used
+        with caution. User agents and assistive technologies can include user preferences that allow users to reduce or suppress announcements. These restrictions control access to
+        <code>ariaNotify()</code>; they do not prevent disruption through other announcement mechanisms, such as ARIA <a>live regions</a>.
+      </p>
     </section>
     <section class="informative" id="privacy-considerations">
       <h2>Privacy Considerations</h2>
