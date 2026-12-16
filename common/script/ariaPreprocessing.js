@@ -10,8 +10,8 @@
 const buildGlobalStatesAndPropertiesLists = (globalStatesPlaceholder, roletypePropsPlaceholder, roleNoneDisallowedAttributesList, def) => {
   const container = def.parentElement;
   const applicabilityText = container.querySelector(".state-applicability, .property-applicability").innerText;
-  const isDefault = applicabilityText === "All elements of the base markup";
-  const isProhibited = applicabilityText === "All elements of the base markup except for some roles or elements that prohibit its use";
+  const isDefault = applicabilityText === "All roles";
+  const isProhibited = applicabilityText === "All roles except for some roles that prohibit its use";
   const isDeprecated = applicabilityText === "Use as a global deprecated in ARIA 1.2";
   // NOTE: the only other value for applicabilityText appears to be "Placeholder"
   if (!(isDefault || isProhibited || isDeprecated)) return;
@@ -24,7 +24,9 @@ const buildGlobalStatesAndPropertiesLists = (globalStatesPlaceholder, roletypePr
     isProhibited ? " (Except where prohibited)" : ""
   }${isDeprecated ? " (Global use deprecated in ARIA 1.2)" : ""}</li>\n`;
   globalStatesPlaceholder.insertAdjacentHTML("beforeend", htmlString);
-  roletypePropsPlaceholder.insertAdjacentHTML("beforeend", htmlString);
+  roletypePropsPlaceholder.insertAdjacentHTML("beforeend", `<li${isProhibited ? ` data-prohibited="${def.innerHTML}"` : ""}${isDeprecated ? ` data-deprecated="${def.innerHTML}"` : ""}><${refTagName} ${isProhibited ? "data-prohibited " : ""}${isDeprecated ? "data-deprecated " : ""}${
+    isState ? `title="${def.innerHTML}"` : ""
+  }>${def.innerHTML}${isState ? " (state)" : ""}</${refTagName}></li>\n`);
   // add it to role=none disallowed
   roleNoneDisallowedAttributesList.insertAdjacentHTML("beforeend", `<li><${refTagName}>${def.innerHTML}</${refTagName}></li>\n`);
 };

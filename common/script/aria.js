@@ -358,24 +358,24 @@ const renderStateOrProperty = function (propList, descendantRoles, item) {
   let placeholder = section.querySelector(".state-applicability, .property-applicability");
   const placeholderText = placeholder.innerText;
   // Current values for placeholderText:
-  // * "All elements of the base markup"
+  // * "All roles"
   // * "Placeholder"
   // * "Use as a global deprecated in ARIA 1.2"
-  // * "All elements of the base markup except for some roles or elements that prohibit its use"
+  // * "All roles except for some roles that prohibit its use"
   // TODO: Maybe use a data attribute instead?
 
   // Case: nothing to do
-  if (placeholderText === "All elements of the base markup") return;
+  if (placeholderText === "All roles") return; //TODO: No longer used after 
 
   // update roles list: sort & maybe remove roletype
   item.roles.sort();
   if (placeholderText !== "Placeholder") item.roles.splice(item.roles.indexOf("roletype"), 1);
 
   // Case: partially prohibited
-  if (placeholderText === "All elements of the base markup except for some roles or elements that prohibit its use") {
+  if (placeholderText === "All roles except for some roles that prohibit its use") {
     // for prohibited roles the roles list just includes those roles which are prohibited... weird I know but it is what it is
 
-    placeholder.innerHTML = `All elements of the base markup except for the following roles: ${item.roles.map((role) => `<rref>${role}</rref>`).join(", ")}`;
+    placeholder.innerHTML = `All roles except for the following roles: ${item.roles.map((role) => `<rref>${role}</rref>`).join(", ")}`;
     return;
   }
 
