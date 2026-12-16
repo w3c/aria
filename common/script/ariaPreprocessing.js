@@ -7,7 +7,6 @@
  * @returns
  */
 
-
 const buildGlobalStatesAndPropertiesLists = (globalStatesPlaceholder, roletypePropsPlaceholder, roleNoneDisallowedAttributesList, def) => {
   const container = def.parentElement;
   const applicabilityText = container.querySelector(".state-applicability, .property-applicability").innerText;
@@ -27,7 +26,7 @@ const buildGlobalStatesAndPropertiesLists = (globalStatesPlaceholder, roletypePr
   globalStatesPlaceholder.insertAdjacentHTML("beforeend", htmlString);
   roletypePropsPlaceholder.insertAdjacentHTML("beforeend", htmlString);
   // add it to role=none disallowed
-  roleNoneDisallowedAttributesList.insertAdjacentHTML('beforeend', `<li><${refTagName}>${def.innerHTML}</${refTagName}></li>\n`);
+  roleNoneDisallowedAttributesList.insertAdjacentHTML("beforeend", `<li><${refTagName}>${def.innerHTML}</${refTagName}></li>\n`);
 };
 
 /**
@@ -56,7 +55,7 @@ var ariaPreprocessing = () => {
   // run buildGlobalStatesAndPropertiesLists()
   const globalStatesPlaceholder = document.querySelector('#global_states ul[data-aria-preprocess="placeholder"]');
   const roletypePropsPlaceholder = document.querySelector('#roletype ul[data-aria-preprocess="placeholder"]');
-  const roleNoneDisallowedAttributesList = document.querySelector('#none .role-disallowed ul');
+  const roleNoneDisallowedAttributesList = document.querySelector("#none .role-disallowed ul");
   document.querySelectorAll("pdef, sdef").forEach(buildGlobalStatesAndPropertiesLists.bind(null, globalStatesPlaceholder, roletypePropsPlaceholder, roleNoneDisallowedAttributesList));
   globalStatesPlaceholder.removeAttribute("data-aria-preprocess");
   roletypePropsPlaceholder.removeAttribute("data-aria-preprocess");

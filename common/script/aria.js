@@ -179,11 +179,12 @@ const buildRoleInfoPropList = function (roleInfo, propList, item) {
   const attrs = [...PSDefs].map(buildStatesProperties);
   // remember that the state or property is
   // referenced by this role
-  PSDefs.forEach((node) =>
-    propList[node.getAttribute("title") || node.innerText].roles.push(
-      // TODO: cf.  renderIndexGlobalStatesAndProperties() TODO for simplifying title || node.innerText
-      content,
-    ) // maybe push roleInfo[content] instead? Cf. renderStateOrProperty()
+  PSDefs.forEach(
+    (node) =>
+      propList[node.getAttribute("title") || node.innerText].roles.push(
+        // TODO: cf.  renderIndexGlobalStatesAndProperties() TODO for simplifying title || node.innerText
+        content,
+      ), // maybe push roleInfo[content] instead? Cf. renderStateOrProperty()
   );
 
   roleInfo[content] = {
@@ -383,7 +384,7 @@ const renderStateOrProperty = function (propList, descendantRoles, item) {
 
   // populate placeholder
 
-  const allowedRoles = item.roles.filter(role => !roleInfo[role].localprops.find(prop => prop.name === item.name)?.disallowed); // NOTE: at time of writing only applies to role=none; we cannot filter for disallowed roles during buildRoleInfoPropList() because "Case: partially prohibited" (above) needs them listed.
+  const allowedRoles = item.roles.filter((role) => !roleInfo[role].localprops.find((prop) => prop.name === item.name)?.disallowed); // NOTE: at time of writing only applies to role=none; we cannot filter for disallowed roles during buildRoleInfoPropList() because "Case: partially prohibited" (above) needs them listed.
   placeholder.innerHTML = `<ul>\n${allowedRoles.map((role) => `<li><rref>${role}</rref></li>\n`).join("")}</ul>\n`;
 
   // also update any inherited roles
