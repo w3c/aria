@@ -24,7 +24,7 @@ const buildGlobalStatesAndPropertiesLists = (globalStatesPlaceholder, roletypePr
     isProhibited ? " (Except where prohibited)" : ""
   }${isDeprecated ? " (Global use deprecated in ARIA 1.2)" : ""}</li>\n`;
   globalStatesPlaceholder.insertAdjacentHTML("beforeend", htmlString);
-  roletypePropsPlaceholder.insertAdjacentHTML("beforeend", `<li><${refTagName} ${isProhibited ? "data-prohibited " : ""}${isDeprecated ? "data-deprecated " : ""}${
+  roletypePropsPlaceholder.insertAdjacentHTML("beforeend", `<li${isProhibited ? ` data-prohibited="${def.innerHTML}"` : ""}${isDeprecated ? ` data-deprecated="${def.innerHTML}"` : ""}><${refTagName} ${isProhibited ? "data-prohibited " : ""}${isDeprecated ? "data-deprecated " : ""}${
     isState ? `title="${def.innerHTML}"` : ""
   }>${def.innerHTML}${isState ? " (state)" : ""}</${refTagName}></li>\n`);
   // add it to role=none disallowed
