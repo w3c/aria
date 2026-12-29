@@ -2796,14 +2796,14 @@
             </p>
             <p>
               There are two types of <code>combobox</code> elements: select-only and editable. To change the value of a select-only
-              <code>combobox</code>, users need to change the selection in the popup. If the <code>combobox</code> is editable, the element with
-              role <code>combobox</code> is a single-line text field that supports typing and editing. Users can set the value of an
-              editable <code>combobox</code> either by typing or changing the selection in the popup, and the <code>combobox</code> can optionally
-              allow input of a value that is not listed in the popup.
+              <code>combobox</code>, users need to change which item or items are selected in the popup. If the <code>combobox</code>
+              is editable, the element with role <code>combobox</code> is a single-line text field that supports typing and editing.
+              Users can set the value of an editable <code>combobox</code> either by typing or changing which item is selected in the
+              popup, and the <code>combobox</code> can optionally allow input of a value that is not listed in the popup.
             </p>
             <p>
               It is common for a <code>combobox</code> to be accompanied by an additional icon that enables the visibility of the popup to
-              be toggled via pointer and touch events. If this icon is present, authors SHOULD ensure that element has role
+              be toggled via pointer and touch events. If this show/hide icon is present, authors SHOULD ensure that element has role
               <rref>button</rref>, that it is <a>focusable</a> but not included in the page <kbd>Tab</kbd> sequence, and that it is not a
               descendant of the element with role <code>combobox</code>.
             </p>
@@ -2812,7 +2812,9 @@
               <code>combobox</code> element and the separate, optional <rref>button</rref> that shows and hides the popup are visible.
               A <code>combobox</code> is said to be expanded when both the <code>combobox</code> element showing its current value and
               its associated popup element are visible. Authors MUST set <sref>aria-expanded</sref> to <code>true</code> on an element
-              with role <code>combobox</code> when it is expanded and <code>false</code> when it is collapsed.
+              with role <code>combobox</code> when it is expanded and <code>false</code> when it is collapsed. In addition, when the
+              popup is displayed, authors MUST set <pref>aria-controls</pref> on a <code>combobox</code> element to a value that
+              refers to the popup element.
             </p>
             <p>
               Elements with the role <code>combobox</code> have an implicit <pref>aria-haspopup</pref> value of <code>listbox</code>. If the <code>combobox</code> popup element has a role other than
@@ -2826,15 +2828,19 @@
               the provided behavior.
             </p>
             <p>
-              A select-only <code>combobox</code> MAY support selection of multiple values from the set of allowed values presented in the
-              popup. If a <code>combobox</code> supports multiple selection, authors MUST set <pref>aria-multiselectable</pref> to
+              A select-only <code>combobox</code> MAY support selection of multiple values from the set of allowed values presented in
+              the popup. If a <code>combobox</code> supports multiple selection, authors MUST set <pref>aria-multiselectable</pref> to
               <code>true</code> on both the <code>combobox</code> element and a controlled <rref>listbox</rref>, <rref>tree</rref>, or
-              <rref>grid</rref>. A <code>combobox</code> value that is composed of one or more allowed values is referred to as a composite
-              value. When a <code>combobox</code> contains a composite value, The content of each selected element that makes up the
-              composite value MUST be contained by an element with role <rref>option</rref>. For example, if a user selected two items
-              in a multi-select popup, "Dogs" and "Cats", if the <code>combobox</code> displays "Dogs" and "Cats", the <code>combobox</code>
-              element would contain two <rref>option</rref> elements:
-              `<option>Dogs</option> <option>Cats</option>`.
+              <rref>grid</rref>.
+            </p>
+            <p>
+              A <code>combobox</code> that has <code>aria-multiselectable</code> set to <code>true</code> has a value that is composed
+              of one or more of its allowed values. Such a value is referred to as a composite value. When a <code>combobox</code> contains a
+              composite value, authors MUST ensure The content of each selected element that makes up the composite value is contained
+              by an element with role <rref>option</rref>. For example, if a user selected two items in a multi-select popup, "Dogs"
+              and "Cats", if the <code>combobox</code> displays "Dogs" and "Cats", the <code>combobox</code> element would contain two
+              <rref>option</rref> elements:
+              <code><option>Dogs</option> <option>Cats</option></code>.
               Authors should set either <sref>aria-checked</sref> or <sref>aria-selected</sref> to <code>true</code> on all
               <code>option</code> elements in a composite value.
             </p>
@@ -2844,10 +2850,14 @@
               <li>Manage focus of descendants of <code>combobox</code> as described in <a href="#managingfocus">Managing Focus</a> if the <code>combobox</code> supports multiple selection and contains multiple <code>option</code> elements.</li>
             </ul>
             <p>
-              For example, one common convention for moving focus from a single-select <code>combobox</code> into its popup is that <kbd>Down Arrow</kbd> moves focus from the input to the first focusable descendant of the popup element.
-              If the popup element supports <pref>aria-activedescendant</pref>, in lieu of moving focus, such keyboard mechanisms can control the value of <pref>aria-activedescendant</pref> on the <code>combobox</code> element.
-              When a descendant of the popup element is active, authors MAY set <pref>aria-activedescendant</pref> on the <code>combobox</code> to a value that refers to the active element within the
-              popup while focus remains on the <code>combobox</code> element.
+              For example, a common convention is for the <kbd>Enter</kbd> key to toggle the expanded state of the
+              <code>combobox</code>. Another common convention for moving focus from a single-select <code>combobox</code> into its
+              popup is for the <kbd>Down Arrow</kbd> key to move focus from the input to the first focusable descendant of the popup
+              element. If the popup element supports <pref>aria-activedescendant</pref>, in lieu of moving focus, such keyboard
+              mechanisms can control the value of <pref>aria-activedescendant</pref> on the <code>combobox</code> element. When a
+              descendant of the popup element is active, authors MAY set <pref>aria-activedescendant</pref> on the
+              <code>combobox</code> to a value that refers to the active element within the popup while focus remains on the
+              <code>combobox</code> element.
             </p>
             <p>
               User agents MUST <a>expose</a> the value of elements with role <code>combobox</code> and <code>aria-multiselectable="false"</code> to <a>assistive technologies</a>. The value of a <code>combobox</code> is represented by one of the
