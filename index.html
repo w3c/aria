@@ -2790,15 +2790,31 @@
               <rref>input</rref>.
             </p>
             <p>
-              A <code>combobox</code> functionally combines a named input field with the ability to assist value selection via a supplementary popup element. A <code>combobox</code> input MAY be
-              either a single-line text field that supports editing and typing or an element that only displays the current value of the <code>combobox</code>. If the <code>combobox</code> supports
-              text input and provides autocompletion behavior as described in <pref>aria-autocomplete</pref>, authors MUST set <pref>aria-autocomplete</pref> on the <code>combobox</code> element to
-              the value that corresponds to the provided behavior.
+              A <code>combobox</code> functionally combines a named input field with the ability to assist value selection via a
+              supplementary popup element. The element with role <code>combobox</code> displays the current value of the
+              <code>combobox</code>.
             </p>
             <p>
-              Typically, the initial state of a <code>combobox</code> is collapsed. In the collapsed state, only the <code>combobox</code> element and a separate, optional popup control
-              <rref>button</rref> are visible. A <code>combobox</code> is said to be expanded when both the <code>combobox</code> element showing its current value and its associated popup element are
-              visible. Authors MUST set <sref>aria-expanded</sref> to <code>true</code> on an element with role <code>combobox</code> when it is expanded and <code>false</code> when it is collapsed.
+              There are two types of <code>combobox</code> elements: select-only and editable. To change the value of a select-only
+              <code>combobox</code>, users need to change which item or items are selected in the popup. If the <code>combobox</code>
+              is editable, the element with role <code>combobox</code> is a single-line text field that supports typing and editing.
+              Users can set the value of an editable <code>combobox</code> either by typing or changing which item is selected in the
+              popup, and the <code>combobox</code> can optionally allow input of a value that is not listed in the popup.
+            </p>
+            <p>
+              It is common for a <code>combobox</code> to be accompanied by an additional icon that enables the visibility of the popup to
+              be toggled via pointer and touch events. If this show/hide icon is present, authors SHOULD ensure that element has role
+              <rref>button</rref>, that it is <a>focusable</a> but not included in the page <kbd>Tab</kbd> sequence, and that it is not a
+              descendant of the element with role <code>combobox</code>.
+            </p>
+            <p>
+              Typically, the initial state of a <code>combobox</code> is collapsed. In the collapsed state, only the
+              <code>combobox</code> element and the separate, optional <rref>button</rref> that shows and hides the popup are visible.
+              A <code>combobox</code> is said to be expanded when both the <code>combobox</code> element showing its current value and
+              its associated popup element are visible. Authors MUST set <sref>aria-expanded</sref> to <code>true</code> on an element
+              with role <code>combobox</code> when it is expanded and <code>false</code> when it is collapsed. In addition, when the
+              popup is displayed, authors MUST set <pref>aria-controls</pref> on a <code>combobox</code> element to a value that
+              refers to the popup element.
             </p>
             <p>
               Elements with the role <code>combobox</code> have an implicit <pref>aria-haspopup</pref> value of <code>listbox</code>. If the <code>combobox</code> popup element has a role other than
@@ -2806,16 +2822,51 @@
               role of its popup.
             </p>
             <p>
-              If the user interface includes an additional icon that allows the visibility of the popup to be controlled via pointer and touch events, authors SHOULD ensure that element has role
-              <rref>button</rref>, that it is <a>focusable</a> but not included in the page <kbd>Tab</kbd> sequence, and that it is not a descendant of the element with role <code>combobox</code>. In
-              addition, to be keyboard accessible, authors SHOULD provide keyboard mechanisms for moving focus between the <code>combobox</code> element and elements contained in the popup. For
-              example, one common convention is that <kbd>Down Arrow</kbd> moves focus from the input to the first focusable descendant of the popup element. If the popup element supports
-              <pref>aria-activedescendant</pref>, in lieu of moving focus, such keyboard mechanisms can control the value of <pref>aria-activedescendant</pref> on the <code>combobox</code> element.
-              When a descendant of the popup element is active, authors MAY set <pref>aria-activedescendant</pref> on the <code>combobox</code> to a value that refers to the active element within the
-              popup while focus remains on the <code>combobox</code> element.
+              An editable <code>combobox</code> MAY assist input by providing dynamic suggestions of a value in response to changes in the
+              text field content. This behavior is known as autocompletion. If a <code>combobox</code> provides autocompletion,
+              authors MUST set <pref>aria-autocomplete</pref> on the <code>combobox</code> element to the value that corresponds to
+              the provided behavior.
             </p>
             <p>
-              User agents MUST <a>expose</a> the value of elements with role <code>combobox</code> to <a>assistive technologies</a>. The value of a <code>combobox</code> is represented by one of the
+              A select-only <code>combobox</code> MAY support selection of multiple values from the set of allowed values presented in
+              the popup. If a <code>combobox</code> supports multiple selection, authors MUST set <pref>aria-multiselectable</pref> to
+              <code>true</code> on both the <code>combobox</code> element and a controlled <rref>listbox</rref>, <rref>tree</rref>, or
+              <rref>grid</rref>.
+            </p>
+            <p>
+              A <code>combobox</code> that has <code>aria-multiselectable</code> set to <code>true</code> has a value that is composed
+              of one or more of its allowed values. Such a value is referred to as a composite value. When a <code>combobox</code> contains a
+              composite value, authors MUST ensure The content of each selected element that makes up the composite value is contained
+              by an element with role <rref>option</rref>. For example, if a user selected two items in a multi-select popup, "Dogs"
+              and "Cats", if the <code>combobox</code> displays "Dogs" and "Cats", the <code>combobox</code> element would contain two
+              <rref>option</rref> elements:
+              <code>&lt;option&gt;Dogs&lt;/option&gt; &lt;option&gt;Cats&lt;/option&gt;</code>.
+              Authors SHOULD set either <sref>aria-checked</sref> or <sref>aria-selected</sref> to <code>true</code> on all
+              <code>option</code> elements in a composite value.
+            </p>
+            <p>To be keyboard accessible, authors MUST:</p>
+            <ul>
+              <li>
+                Provide keyboard mechanisms for moving focus between the <code>combobox</code> element and elements contained in the
+                popup.
+              </li>
+              <li>
+                If the <code>combobox</code> supports multiple selection and contains multiple <code>option</code> elements, manage
+                focus of descendants of <code>combobox</code> as described in <a href="#managingfocus">Managing Focus</a>.
+              </li>
+            </ul>
+            <p>
+              For example, a common convention is for the <kbd>Enter</kbd> key to toggle the expanded state of the
+              <code>combobox</code>. Another common convention for moving focus from a single-select <code>combobox</code> into its
+              popup is for the <kbd>Down Arrow</kbd> key to move focus from the input to the first focusable descendant of the popup
+              element. If the popup element supports <pref>aria-activedescendant</pref>, in lieu of moving focus, such keyboard
+              mechanisms can control the value of <pref>aria-activedescendant</pref> on the <code>combobox</code> element. When a
+              descendant of the popup element is active, authors MAY set <pref>aria-activedescendant</pref> on the
+              <code>combobox</code> to a value that refers to the active element within the popup while focus remains on the
+              <code>combobox</code> element.
+            </p>
+            <p>
+              User agents MUST <a>expose</a> the value of elements with role <code>combobox</code> and <code>aria-multiselectable="false"</code> to <a>assistive technologies</a>. The value of a <code>combobox</code> is represented by one of the
               following:
             </p>
             <ul>
@@ -2865,7 +2916,12 @@
               </tr>
               <tr>
                 <th class="role-parent-head" scope="row">Superclass Role:</th>
-                <td class="role-parent"><rref>input</rref></td>
+                <td class="role-parent">
+                  <ul>
+                    <li><rref>input</rref> (regardless of value of <pref>aria-multiselectable</pref>)</li>
+                    <li><rref>composite</rref> (if <pref>aria-multiselectable</pref> is <code>true</code>)</li>
+                  </ul>
+                </td>
               </tr>
               <tr>
                 <th class="role-children-head" scope="row">Subclass Roles:</th>
@@ -2885,7 +2941,7 @@
               </tr>
               <tr>
                 <th class="role-mustcontain-head" scope="row">Allowed Accessibility Child Roles:</th>
-                <td class="role-mustcontain"></td>
+                <td class="role-mustcontain"><rref>option</rref> if <pref>aria-multiselectable</pref> is <code>true</code></td>
               </tr>
               <tr>
                 <th class="role-required-properties-head">Required States and Properties:</th>
@@ -2903,6 +2959,7 @@
                     <li><pref>aria-errormessage</pref></li>
                     <li><pref>aria-haspopup</pref></li>
                     <li><sref>aria-invalid</sref></li>
+                    <li><pref>aria-multiselectable</pref></li>
                     <li><pref>aria-readonly</pref></li>
                     <li><pref>aria-required</pref></li>
                   </ul>
@@ -7201,12 +7258,16 @@
         <div class="role" id="option">
           <rdef>option</rdef>
           <div class="role-description">
-            <p>An item in a <rref>listbox</rref>.</p>
+            <p>An item in a <rref>listbox</rref> or composite value of a multi-select <rref>combobox</rref>.</p>
+            <p>Authors MUST ensure [=elements=] with <a>role</a> <code>option</code> are <a>accessibility children</a> of one of the following:</p>
+            <ul>
+              <li>An element with <a>role</a> <rref>listbox</rref>.</li>
+              <li>An element with <a>role</a> <rref>group</rref> that is the <a>accessibility child</a> of an element with <a>role</a> <code>listbox</code>.</li>
+              <li>An element with role <rref>combobox</rref> that has <pref>aria-multiselectable</pref> set to <code>true</code>.</li>
+            </ul>
             <p>
-              Authors MUST ensure [=elements=] with <a>role</a> <code>option</code> are <a>accessibility children</a> of an element with <a>role</a> <rref>listbox</rref> or of an element with
-              <a>role</a> <rref>group</rref> that is the <a>accessibility child</a> of an element with <a>role</a> <code>listbox</code>. Options not associated with a <rref>listbox</rref> might not be
-              correctly mapped to an <a>accessibility <abbr title="Application Programming Interface">API</abbr></a
-              >.
+              An <code>option</code> element that is not associated with a <rref>listbox</rref> or <rref>combobox</rref> might not be
+              correctly mapped to an <a>accessibility <abbr title="Application Programming Interface">API</abbr></a>.
             </p>
             <p>
               In certain conditions, a user agent MAY provide an implicit value for <sref>aria-selected</sref> for each <rref>option</rref> in a <rref>listbox</rref>, and if it does, the user agent
@@ -7281,6 +7342,7 @@
                   <ul>
                     <li><rref>listbox</rref></li>
                     <li><rref>group</rref> with <a>accessibility parent</a> <rref>listbox</rref></li>
+                    <li><rref>combobox</rref> with <pref>aria-multiselectable</pref> set to <code>true</code></li>
                   </ul>
                 </td>
               </tr>
